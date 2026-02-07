@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFFBF5;
+  --foreground: #2C2C2C;
+
+  --wood-900: #3D2B1F;
+  --wood-800: #5C3D2E;
+  --wood-700: #6B4226;
+  --wood-600: #8B6914;
+  --wood-500: #A0845C;
+  --wood-400: #C4A265;
+  --wood-300: #D4A574;
+  --wood-200: #E8D5B7;
+  --wood-100: #F5E6D3;
+  --wood-50: #FAF3EB;
+
+  --charcoal-900: #1A1A1A;
+  --charcoal-800: #2C2C2C;
+  --charcoal-700: #3D3D3D;
+  --charcoal-600: #555555;
+  --charcoal-400: #8A8A8A;
+
+  --copper-600: #B87333;
+  --copper-500: #D4943A;
+  --copper-400: #E8B04A;
+
+  --cream: #FFFBF5;
+  --parchment: #F5E6D3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-wood-900: var(--wood-900);
+  --color-wood-800: var(--wood-800);
+  --color-wood-700: var(--wood-700);
+  --color-wood-600: var(--wood-600);
+  --color-wood-500: var(--wood-500);
+  --color-wood-400: var(--wood-400);
+  --color-wood-300: var(--wood-300);
+  --color-wood-200: var(--wood-200);
+  --color-wood-100: var(--wood-100);
+  --color-wood-50: var(--wood-50);
+
+  --color-charcoal-900: var(--charcoal-900);
+  --color-charcoal-800: var(--charcoal-800);
+  --color-charcoal-700: var(--charcoal-700);
+  --color-charcoal-600: var(--charcoal-600);
+  --color-charcoal-400: var(--charcoal-400);
+
+  --color-copper-600: var(--copper-600);
+  --color-copper-500: var(--copper-500);
+  --color-copper-400: var(--copper-400);
+
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+
+  --font-heading: var(--font-dm-serif);
+  --font-body: var(--font-source-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* Utility animation classes */
+.animate-fade-in-up {
+  animation: fade-in-up 600ms ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 400ms ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 300ms ease-out forwards;
+}
+
+.animate-slide-out-right {
+  animation: slide-out-right 200ms ease-in forwards;
+}
+
+.animate-badge-pulse {
+  animation: badge-pulse 300ms ease-out;
+}
+
+/* Scroll-reveal initial state */
+.scroll-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
